@@ -1,0 +1,13 @@
+{
+  "domain": "tbm",
+  "name": "TBM Bordeaux",
+  "codeowners": ["@Shinbly"],
+  "config_flow": true,
+  "documentation": "https://github.com/Shinbly/home-assistant-tbm",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Shinbly/home-assistant-tbm/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Les trams de Bordeaux en temps réel. Une fois l'intégration ajoutée, ajoutez les arrêts à suivre.",
+        "data": {
+          "api_key": "Clé d'API"
+        },
+        "data_description": {
+          "api_key": "La clé publique open data est déjà remplie. Ne la changez que si vous avez la vôtre."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "api_key": "Clé d'API"
+        },
+        "data_description": {
+          "api_key": "La clé publique open data est déjà remplie. Ne la changez que si vous avez la vôtre."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Clé refusée par TBM",
+      "cannot_connect": "TBM ne répond pas, réessayez plus tard"
+    },
+    "abort": {
+      "reconfigure_successful": "Modifications enregistrées"
+    }
+  },
+  "config_subentries": {
+    "stop": {
+      "entry_type": "Arrêt de tram",
+      "initiate_flow": {
+        "user": "Ajouter un arrêt de tram",
+        "reconfigure": "Modifier les directions"
+      },
+      "step": {
+        "user": {
+          "title": "Ajouter un arrêt de tram",
+          "data": {
+            "stop_ref": "Arrêt de tram"
+          },
+          "data_description": {
+            "stop_ref": "L'arrêt le plus proche de chez vous est présélectionné."
+          }
+        },
+        "directions": {
+          "title": "Directions à suivre",
+          "description": "Un capteur est créé pour chaque direction à l'arrêt {stop}.",
+          "data": {
+            "directions": "Directions"
+          }
+        },
+        "reconfigure": {
+          "title": "Directions à suivre",
+          "description": "Un capteur est créé pour chaque direction à l'arrêt {stop}.",
+          "data": {
+            "directions": "Directions"
+          }
+        }
+      },
+      "error": {
+        "no_direction": "Choisissez au moins une direction"
+      },
+      "abort": {
+        "cannot_connect": "TBM ne répond pas, réessayez plus tard",
+        "no_stops": "Tous les arrêts sont déjà suivis",
+        "unknown_stop": "TBM ne connaît plus cet arrêt",
+        "reconfigure_successful": "Modifications enregistrées"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_tram": {
+        "name": "{line} vers {destination}",
+        "state_attributes": {
+          "line": {
+            "name": "Ligne"
+          },
+          "destination": {
+            "name": "Destination"
+          },
+          "delay": {
+            "name": "Retard (min)"
+          },
+          "departures": {
+            "name": "Prochains départs"
+          }
+        }
+      }
+    }
+  }
+}

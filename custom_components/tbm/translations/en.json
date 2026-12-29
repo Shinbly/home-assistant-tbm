@@ -1,0 +1,94 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Real-time trams of Bordeaux. Once added, add the stops to follow.",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The public open data key is filled in. Change it only if you have your own."
+        }
+      },
+      "reconfigure": {
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The public open data key is filled in. Change it only if you have your own."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Key refused by TBM",
+      "cannot_connect": "TBM is not answering, try again later"
+    },
+    "abort": {
+      "reconfigure_successful": "Changes saved"
+    }
+  },
+  "config_subentries": {
+    "stop": {
+      "entry_type": "Tram stop",
+      "initiate_flow": {
+        "user": "Add a tram stop",
+        "reconfigure": "Change the directions"
+      },
+      "step": {
+        "user": {
+          "title": "Add a tram stop",
+          "data": {
+            "stop_ref": "Tram stop"
+          },
+          "data_description": {
+            "stop_ref": "The stop closest to your home is preselected."
+          }
+        },
+        "directions": {
+          "title": "Directions to follow",
+          "description": "One sensor is created for each direction at {stop}.",
+          "data": {
+            "directions": "Directions"
+          }
+        },
+        "reconfigure": {
+          "title": "Directions to follow",
+          "description": "One sensor is created for each direction at {stop}.",
+          "data": {
+            "directions": "Directions"
+          }
+        }
+      },
+      "error": {
+        "no_direction": "Pick at least one direction"
+      },
+      "abort": {
+        "cannot_connect": "TBM is not answering, try again later",
+        "no_stops": "Every stop is already followed",
+        "unknown_stop": "TBM no longer lists this stop",
+        "reconfigure_successful": "Changes saved"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_tram": {
+        "name": "{line} to {destination}",
+        "state_attributes": {
+          "line": {
+            "name": "Line"
+          },
+          "destination": {
+            "name": "Destination"
+          },
+          "delay": {
+            "name": "Delay (min)"
+          },
+          "departures": {
+            "name": "Next departures"
+          }
+        }
+      }
+    }
+  }
+}
